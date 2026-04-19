@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>CV de Yessica Fernanda Dias Pico</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="CV web de Yessica Fernanda Dias Pico — Ingeniera Civil especializada en presupuestos, diseño técnico, supervisión y gestión de proyectos." />
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"/>
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+        crossorigin="anonymous"
+        referrerpolicy="no-referrer"/>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body {
+      font-family: 'Montserrat', sans-serif;
+      background: #f7f7f5;
+      color: #2a2f2d;
+      scroll-behavior: smooth;
+      transition: background-color .35s, color .35s;
+    }
+    .section-container { padding: 78px 0 0; }
+
+    body.dark-mode { background: #121816; color: #dde4df; }
+    body.dark-mode .navbar { background: #16231f !important; }
+    body.dark-mode .navbar-brand, body.dark-mode .navbar-nav .nav-link { color: #ecf1ee !important; }
+    body.dark-mode .section-title { color: #d6a24a !important; }
+    body.dark-mode .card-custom, body.dark-mode .metric-card, body.dark-mode .timeline-card { background: #1b2321 !important; color: #dde4df !important; border-color: rgba(255,255,255,.08) !important; }
+    body.dark-mode .card-custom p, body.dark-mode .card-custom li, body.dark-mode .timeline-card p, body.dark-mode .timeline-card li, body.dark-mode .metric-card p { color: #d3dbd7 !important; }
+    body.dark-mode .personal-info { background: #1b2321; border-color: rgba(255,255,255,.08); }
+    body.dark-mode .progress { background-color: #304039; }
+    body.dark-mode .progress-bar { background: #d6a24a !important; color: #122; }
+    body.dark-mode .hero { background: linear-gradient(135deg, rgba(23,52,46,.93), rgba(46,61,56,.88)); }
+    body.dark-mode .skills-section { background: linear-gradient(135deg, #16231f, #23342e); }
+    body.dark-mode .contact-section { background: #16201d; color: #ecf1ee; }
+    body.dark-mode .contact-section a { color: #d6a24a !important; }
+    body.dark-mode .badge.soft-badge { background: rgba(214,162,74,.12) !important; color: #f1c46b !important; border-color: rgba(214,162,74,.2); }
+
+    .navbar {
+      background: #1f3a34;
+      position: sticky; top: 0; z-index: 999;
+      box-shadow: 0 8px 24px rgba(0,0,0,.12);
+    }
+    .navbar-brand, .navbar-nav .nav-link {
+      color: #fff !important; font-weight: 700;
+    }
+    .navbar-nav .nav-link:hover { color: #d6a24a !important; }
+
+    #btnDarkMode {
+      background: transparent; border: 2px solid #fff; color: #fff;
+      border-radius: 999px; padding: 7px 12px; font-weight: 700;
+      display: flex; align-items: center; gap: 8px;
+    }
+    #btnDarkMode:hover { background: #d6a24a; border-color: #d6a24a; color: #10211d; }
+
+    #btnScrollTop {
+      position: fixed; bottom: 28px; right: 28px; display: none; z-index: 9999;
+      width: 48px; height: 48px; border: none; border-radius: 50%;
+      background: #1f3a34; color: #fff; box-shadow: 0 10px 28px rgba(0,0,0,.18);
+    }
+    #btnScrollTop:hover { background: #d6a24a; color: #10211d; }
+
+    .hero {
+      position: relative;
+      background:
+        linear-gradient(135deg, rgba(31,58,52,.90), rgba(64,78,73,.78)),
+        url('https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      color: #fff; padding: 120px 0 110px; text-align: center; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image: linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
+      background-size: 28px 28px;
+      opacity: .18;
+    }
+    .hero .hero-content { position: relative; z-index: 2; }
+    .hero .profile-pic {
+      width: 170px; height: 170px; border-radius: 50%; object-fit: cover;
+      border: 5px solid #d6a24a; background: rgba(255,255,255,.12);
+      box-shadow: 0 18px 42px rgba(0,0,0,.25);
+    }
+    .hero h1 { font-size: 2.65rem; font-weight: 800; letter-spacing: .3px; margin-top: 18px; }
+    .hero h2 { font-size: 1.12rem; font-weight: 500; opacity: .96; max-width: 860px; margin: 12px auto 0; line-height: 1.65; }
+    .hero-mini {
+      margin-top: 18px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;
+    }
+    .hero-cta { margin-top: 22px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .btn-accent {
+      background: #d6a24a; color: #11211d; border: none; border-radius: 999px; font-weight: 800; padding: 11px 18px;
+    }
+    .btn-accent:hover { opacity: .95; }
+    .btn-ghost {
+      border: 2px solid rgba(255,255,255,.92); color: #fff; border-radius: 999px; font-weight: 800; padding: 11px 18px;
+    }
+    .btn-ghost:hover { background: rgba(255,255,255,.13); color: #fff; }
+
+    .section-title {
+      font-size: 1.78rem; text-transform: uppercase; font-weight: 800; color: #1f3a34;
+      text-align: center; margin-bottom: 30px; letter-spacing: .7px; position: relative;
+    }
+    .section-title::after {
+      content: ''; width: 72px; height: 3px; background: #d6a24a; display: block; margin: 12px auto 0; border-radius: 4px;
+    }
+    .section-title.no-line::after { content: none; }
+
+    .section-divider {
+      height: 2px; background: linear-gradient(to right, transparent, #d6a24a, transparent);
+      margin: 12px auto 0; width: min(92%, 1100px); border-radius: 2px;
+    }
+
+    .personal-info {
+      background: #fff; margin-top: -54px; border-radius: 18px; padding: 42px;
+      box-shadow: 0 14px 34px rgba(0,0,0,.10); position: relative; z-index: 3; margin-bottom: 54px;
+      border: 1px solid rgba(31,58,52,.08);
+    }
+    .personal-info ul { list-style: none; padding-left: 0; }
+    .personal-info li { margin-bottom: 10px; font-size: .96rem; }
+
+    .card-custom, .timeline-card, .metric-card {
+      background: #fff; border-radius: 18px; padding: 24px; border: 1px solid rgba(31,58,52,.08);
+      box-shadow: 0 10px 26px rgba(0,0,0,.07); transition: transform .25s, box-shadow .25s;
+    }
+    .card-custom:hover, .timeline-card:hover, .metric-card:hover {
+      transform: translateY(-5px); box-shadow: 0 18px 34px rgba(0,0,0,.10);
+    }
+    .timeline-card {
+      border-left: 5px solid #d6a24a;
+      position: relative;
+    }
+    .timeline-card h5, .card-custom h5, .metric-card h5 { font-size: 1.08rem; font-weight: 800; margin-bottom: 10px; color: #1f3a34; }
+    .soft-badge {
+      background: rgba(214,162,74,.12) !important; color: #8a6016 !important; border: 1px solid rgba(214,162,74,.18);
+      font-weight: 800; border-radius: 999px; padding: .65rem .95rem !important;
+      box-shadow: 0 4px 12px rgba(0,0,0,.04);
+    }
+    .metric-card i {
+      width: 50px; height: 50px; display: inline-flex; align-items: center; justify-content: center;
+      border-radius: 14px; background: rgba(214,162,74,.12); color: #8a6016; margin-bottom: 14px;
+      font-size: 1.25rem;
+    }
+    .metric-number { font-size: 1.8rem; font-weight: 800; color: #1f3a34; }
+
+    .skills-section {
+      background: linear-gradient(135deg, #1f3a34, #344740); color: #fff; padding: 76px 0;
+    }
+    .skills-section h2 { color: #fff; }
+    .skills-section h2::after { background: #d6a24a; }
+    .skill-card { height: 100%; }
+    .skill-card .icon-wrap {
+      width: 56px; height: 56px; border-radius: 16px; background: rgba(214,162,74,.16);
+      color: #f0c168; display: inline-flex; align-items: center; justify-content: center; font-size: 1.35rem;
+    }
+    .progress { height: 11px; border-radius: 999px; background: rgba(255,255,255,.18); }
+    .progress-bar { background: #d6a24a; color: transparent; }
+
+    .contact-section {
+      background: #fff; padding: 78px 20px; margin-top: 40px; color: #2a2f2d;
+    }
+    .contact-section a { color: #1f3a34; font-weight: 800; }
+
+    footer {
+      background: #1f3a34; color: #fff; padding: 22px 0; text-align: center;
+    }
+    footer a { color: #d6a24a; text-decoration: none; font-weight: 800; }
+    footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 768px) {
+      .hero { padding: 102px 0 92px; }
+      .hero h1 { font-size: 2rem; }
+      .hero h2 { font-size: 1rem; }
+      .personal-info { margin-top: -28px; padding: 28px; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="#inicio">
+        <i class="fas fa-building me-2"></i>
+        CV Yessica Dias
+      </a>
+      <button class="navbar-toggler text-white" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <i class="fas fa-bars"></i>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#formacion"><i class="fas fa-user-graduate me-1"></i>Formación</a></li>
+          <li class="nav-item"><a class="nav-link" href="#experiencia"><i class="fas fa-helmet-safety me-1"></i>Experiencia</a></li>
+          <li class="nav-item"><a class="nav-link" href="#proyectos"><i class="fas fa-drafting-compass me-1"></i>Proyectos</a></li>
+          <li class="nav-item"><a class="nav-link" href="#certificaciones"><i class="fas fa-certificate me-1"></i>Capacitación</a></li>
+          <li class="nav-item"><a class="nav-link" href="#habilidades"><i class="fas fa-ruler-combined me-1"></i>Habilidades</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contacto"><i class="fas fa-envelope me-1"></i>Contacto</a></li>
+        </ul>
+        <button id="btnDarkMode" class="ms-3" title="Cambiar tema" type="button" aria-label="Cambiar tema">
+          <i id="themeIcon" class="fas fa-moon"></i>
+          <span class="d-none d-sm-inline">Tema</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <button id="btnScrollTop" title="Ir arriba" aria-label="Ir arriba"><i class="fas fa-chevron-up"></i></button>
+
+  <section class="hero" id="inicio">
+    <div class="container hero-content d-flex flex-column align-items-center justify-content-center">
+      <img src="yessicaimg.png" alt="Perfil profesional" class="profile-pic" data-aos="zoom-in"/>
+      <h1 data-aos="fade-up">Yessica Fernanda Dias Pico</h1>
+      <h2 data-aos="fade-up" data-aos-delay="100">Ingeniera Civil | Presupuestos, Diseño Técnico y Supervisión de Proyectos</h2>
+      <p class="mt-3" style="max-width:880px;opacity:.95;line-height:1.75;" data-aos="fade-up" data-aos-delay="160">
+        Perfil orientado a la planificación, diseño y control técnico de obras civiles y sistemas especiales, con experiencia en presupuestos, cronogramas, documentación técnica, supervisión y ejecución bajo normativa.
+      </p>
+      <div class="hero-mini" data-aos="fade-up" data-aos-delay="200">
+        <span class="badge soft-badge">Presupuestos</span>
+        <span class="badge soft-badge">Supervisión de obra</span>
+        <span class="badge soft-badge">Licitaciones</span>
+        <span class="badge soft-badge">Normativa técnica</span>
+      </div>
+      <div class="hero-cta" data-aos="fade-up" data-aos-delay="250">
+        <a class="btn btn-accent" href="#experiencia"><i class="fas fa-briefcase me-2"></i>Ver experiencia</a>
+        <a class="btn btn-ghost" href="#proyectos"><i class="fas fa-diagram-project me-2"></i>Ver proyectos</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="personal-info container" data-aos="fade-up">
+    <div class="row g-4 align-items-start">
+      <div class="col-12 col-lg-5">
+        <h3 class="section-title no-line" style="text-align:left;">Datos Profesionales</h3>
+        <ul>
+          <li><strong>Ubicación:</strong> Kennedy Norte, Francisco Jácome, Ecuador</li>
+          <li><strong>Celular:</strong> 0981844567</li>
+          <li><strong>Email:</strong> jessi.dias05@outlook.com</li>
+          <li><strong>Edad:</strong> 26 años</li>
+          <li><strong>Estado civil:</strong> Soltera</li>
+        </ul>
+      </div>
+      <div class="col-12 col-lg-7">
+        <h3 class="section-title no-line" style="text-align:left;">Perfil Profesional</h3>
+        <p style="line-height:1.85; margin-bottom:15px;">
+          Ingeniera Civil con experiencia en diseño, supervisión y gestión técnica de proyectos vinculados a sistemas de seguridad, detección de incendios, iluminación de emergencia y obras civiles. Dominio en elaboración de presupuestos, cronogramas, documentación técnica, memorias, términos de referencia y control de avance de obra.
+        </p>
+        <p style="line-height:1.85; margin-bottom:0;">
+          Enfoque profesional orientado al detalle técnico, cumplimiento normativo y ejecución ordenada, aplicando criterios de calidad en proyectos de infraestructura, urbanizaciones, edificaciones y procesos de licitación en sector público y privado.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="container mb-3" data-aos="fade-up">
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-3 d-flex"><div class="metric-card w-100"><i class="fas fa-file-invoice-dollar"></i><div class="metric-number">+3</div><p class="mb-0">años en presupuestos, diseño y control técnico.</p></div></div>
+      <div class="col-md-6 col-lg-3 d-flex"><div class="metric-card w-100"><i class="fas fa-city"></i><div class="metric-number">4</div><p class="mb-0">sectores de experiencia: obra, sistemas especiales, regularización y mantenimiento.</p></div></div>
+      <div class="col-md-6 col-lg-3 d-flex"><div class="metric-card w-100"><i class="fas fa-scale-balanced"></i><div class="metric-number">NFPA</div><p class="mb-0">y otras normas aplicadas en documentación y diseño técnico.</p></div></div>
+      <div class="col-md-6 col-lg-3 d-flex"><div class="metric-card w-100"><i class="fas fa-compass-drafting"></i><div class="metric-number">BIM</div><p class="mb-0">herramientas para planificación, modelado y cuantificación.</p></div></div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <section class="section-container container" id="formacion">
+    <h2 class="section-title" data-aos="fade-up">Formación Académica</h2>
+    <div class="row g-4" data-aos="fade-up" data-aos-delay="100">
+      <div class="col-md-6 d-flex">
+        <div class="card-custom w-100">
+          <h5><i class="fas fa-graduation-cap me-2"></i>Magíster en Gestión de Proyectos — En curso</h5>
+          <p><strong>Universidad Casa Grande</strong><br>Guayaquil, Ecuador</p>
+        </div>
+      </div>
+      <div class="col-md-6 d-flex">
+        <div class="card-custom w-100">
+          <h5><i class="fas fa-building-columns me-2"></i>Ingeniera Civil</h5>
+          <p><strong>Universidad de Guayaquil</strong><br>Facultad de Ciencias Matemáticas y Físicas — Guayaquil, Ecuador</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-container container" id="experiencia">
+    <h2 class="section-title" data-aos="fade-up">Experiencia Profesional</h2>
+
+    <div class="timeline-card mb-4" data-aos="fade-up" data-aos-delay="80">
+      <h5><i class="fas fa-file-contract me-2"></i>Asistente Técnico de Presupuestos <span style="font-weight:600;">| Landco Constructors</span></h5>
+      <p><strong>Noviembre 2025 – Actualidad</strong></p>
+      <p style="margin-bottom:10px;">
+        <span class="badge soft-badge me-2 mb-2">Presupuestos</span>
+        <span class="badge soft-badge me-2 mb-2">Cronogramas</span>
+        <span class="badge soft-badge me-2 mb-2">Control de avance</span>
+        <span class="badge soft-badge mb-2">Validación en campo</span>
+      </p>
+      <ul>
+        <li>Desarrollo de cronogramas para proyectos de infraestructura urbana, complejos comerciales y edificaciones educativas.</li>
+        <li>Elaboración de presupuestos de obra desde etapa inicial, incluyendo análisis de cantidades y costos en Excel y Presto.</li>
+        <li>Revisión, validación y control de planillas de avance de obra y contratistas.</li>
+        <li>Levantamiento de información en campo para validar avances de obra planillados.</li>
+      </ul>
+    </div>
+
+    <div class="timeline-card mb-4" data-aos="fade-up" data-aos-delay="120">
+      <h5><i class="fas fa-user-gear me-2"></i>Profesional Independiente</h5>
+      <p><strong>Septiembre 2023 – Actualidad</strong></p>
+      <p style="margin-bottom:10px;">
+        <span class="badge soft-badge me-2 mb-2">Regularización</span>
+        <span class="badge soft-badge me-2 mb-2">As-Built</span>
+        <span class="badge soft-badge me-2 mb-2">Cerramientos</span>
+        <span class="badge soft-badge mb-2">Supervisión técnica</span>
+      </p>
+      <ul>
+        <li>Elaboración de planos y esquemas arquitectónicos para regularización de edificaciones.</li>
+        <li>Ejecución de proyectos de reacondicionamiento con pintura técnica y supervisión de acabados.</li>
+        <li>Diseño estructural de cerramientos perimetrales.</li>
+        <li>Levantamientos técnicos in situ de sistemas de detección de incendios para planos as-built.</li>
+        <li>Supervisión y control de perforaciones, instalación y anclaje con epóxico, conforme a planos, normas técnicas y procedimientos constructivos.</li>
+      </ul>
+    </div>
+
+    <div class="timeline-card mb-4" data-aos="fade-up" data-aos-delay="160">
+      <h5><i class="fas fa-ruler me-2"></i>Asistente de Presupuesto y Diseño <span style="font-weight:600;">| Totem</span></h5>
+      <p><strong>Agosto 2023 – Octubre 2025</strong></p>
+      <p style="margin-bottom:10px;">
+        <span class="badge soft-badge me-2 mb-2">Diseño técnico</span>
+        <span class="badge soft-badge me-2 mb-2">Licitaciones</span>
+        <span class="badge soft-badge me-2 mb-2">Sistemas especiales</span>
+        <span class="badge soft-badge mb-2">Presupuestos</span>
+      </p>
+      <ul>
+        <li>Diseño de proyectos integrales de sistemas electrónicos y de seguridad, incluyendo detección de incendios, iluminación de emergencia, control de accesos, intrusión, alarmas y audio evacuación.</li>
+        <li>Elaboración de planos de detalle, diseño de ductería y canalización eléctrica para redes de voz y datos.</li>
+        <li>Desarrollo de memorias técnicas, términos de referencia y APUs para procesos de licitación en sector público y privado.</li>
+        <li>Elaboración de volúmenes de obra, cronogramas de instalación y presupuestos detallados.</li>
+      </ul>
+    </div>
+
+    <div class="timeline-card mb-4" data-aos="fade-up" data-aos-delay="200">
+      <h5><i class="fas fa-road me-2"></i>Trainee Ingeniería Civil <span style="font-weight:600;">| Consorcio Toro</span></h5>
+      <p><strong>Septiembre 2022 – Abril 2023</strong></p>
+      <ul>
+        <li>Elaboración de planillas de avance de obra y planos.</li>
+        <li>Cálculo de materiales y predimensionamiento de cimentaciones.</li>
+        <li>Gestión de adquisición de materiales y verificación NEC, junto con la planificación de entregas.</li>
+        <li>Elaboración de planos arquitectónicos y cortes de viviendas.</li>
+      </ul>
+    </div>
+
+    <div class="timeline-card" data-aos="fade-up" data-aos-delay="240">
+      <h5><i class="fas fa-screwdriver-wrench me-2"></i>Pasante Pre-profesional <span style="font-weight:600;">| Universidad de Guayaquil</span></h5>
+      <p><strong>Febrero 2022 – Julio 2022</strong></p>
+      <ul>
+        <li>Levantamiento y diagnóstico de sistemas sanitarios y eléctricos para planes de mantenimiento.</li>
+        <li>Supervisión y control de trabajos según cronogramas técnicos.</li>
+        <li>Elaboración de informes de avance y seguimiento.</li>
+        <li>Análisis de mantenimientos preventivos para optimizar procesos futuros.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section-container container" id="proyectos">
+    <h2 class="section-title" data-aos="fade-up">Proyectos y Áreas Destacadas</h2>
+    <div class="row g-4">
+      <div class="col-md-6 d-flex" data-aos="fade-up" data-aos-delay="80">
+        <div class="card-custom w-100">
+          <h5><i class="fas fa-fire-extinguisher me-2"></i>Sistemas de Detección de Incendios</h5>
+          <p style="margin-bottom:10px;"><span class="badge soft-badge me-2 mb-2">NFPA</span><span class="badge soft-badge mb-2">Planos y memorias</span></p>
+          <p>Participación en diseños, levantamientos in situ y documentación técnica para sistemas de detección de incendios y soluciones asociadas a edificaciones y urbanizaciones.</p>
+        </div>
+      </div>
+      <div class="col-md-6 d-flex" data-aos="fade-up" data-aos-delay="120">
+        <div class="card-custom w-100">
+          <h5><i class="fas fa-lightbulb me-2"></i>Iluminación de Emergencia y Sistemas Especiales</h5>
+          <p style="margin-bottom:10px;"><span class="badge soft-badge me-2 mb-2">Diseño técnico</span><span class="badge soft-badge mb-2">Presupuestos</span></p>
+          <p>Diseño de soluciones integrales orientadas a iluminación de emergencia, audio evacuación, alarmas, intrusión y control de accesos, con enfoque funcional y normativo.</p>
+        </div>
+      </div>
+      <div class="col-md-6 d-flex" data-aos="fade-up" data-aos-delay="160">
+        <div class="card-custom w-100">
+          <h5><i class="fas fa-calculator me-2"></i>Presupuestos y Control de Costos</h5>
+          <p style="margin-bottom:10px;"><span class="badge soft-badge me-2 mb-2">Presto</span><span class="badge soft-badge mb-2">Excel avanzado operativo</span></p>
+          <p>Construcción de presupuestos desde etapa inicial, cuantificación de materiales, control de planillas y soporte técnico para procesos de contratación, ejecución y seguimiento de obra.</p>
+        </div>
+      </div>
+      <div class="col-md-6 d-flex" data-aos="fade-up" data-aos-delay="200">
+        <div class="card-custom w-100">
+          <h5><i class="fas fa-house-chimney-window me-2"></i>Regularización y Obra Civil</h5>
+          <p style="margin-bottom:10px;"><span class="badge soft-badge me-2 mb-2">Planos arquitectónicos</span><span class="badge soft-badge mb-2">Supervisión</span></p>
+          <p>Desarrollo de esquemas arquitectónicos, cerramientos perimetrales y trabajos de regularización de edificaciones, con levantamientos, supervisión de acabados y control técnico en campo.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-container container" id="certificaciones">
+    <h2 class="section-title" data-aos="fade-up">Capacitación y Normativas</h2>
+    <div class="row g-4" data-aos="fade-up" data-aos-delay="100">
+      <div class="col-md-6 d-flex">
+        <div class="card-custom w-100">
+          <h5><i class="fas fa-book-open-reader me-2"></i>Fundamentos de la Gestión de Proyectos</h5>
+          <p><strong>LinkedIn Learning</strong></p>
+        </div>
+      </div>
+      <div class="col-md-6 d-flex">
+        <div class="card-custom w-100">
+          <h5><i class="fas fa-scale-balanced me-2"></i>Normativas Aplicadas</h5>
+          <p>Aplicación de criterios técnicos basados en <strong>NFPA, NEC, INEN y MTOP</strong> en diseños, presupuestos, documentación técnica y ejecución de obra.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="skills-section" id="habilidades">
+    <div class="container">
+      <h2 class="section-title" data-aos="fade-up">Habilidades Técnicas</h2>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4" data-aos="fade-up">
+          <div class="card-custom skill-card h-100 text-white" style="background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.08);">
+            <div class="icon-wrap mb-3"><i class="fas fa-coins"></i></div>
+            <h5 style="color:#fff;">Presupuestos y Control</h5>
+            <p>Presto, análisis de cantidades, costos, volúmenes de obra, APUs y control de planillas.</p>
+            <div class="mt-3"><div class="progress"><div class="progress-bar" style="width: 90%;"></div></div></div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="80">
+          <div class="card-custom skill-card h-100 text-white" style="background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.08);">
+            <div class="icon-wrap mb-3"><i class="fas fa-pencil-ruler"></i></div>
+            <h5 style="color:#fff;">Diseño y Documentación</h5>
+            <p>AutoCAD, Revit, memorias técnicas, planos de detalle, términos de referencia y esquemas arquitectónicos.</p>
+            <div class="mt-3"><div class="progress"><div class="progress-bar" style="width: 88%;"></div></div></div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="120">
+          <div class="card-custom skill-card h-100 text-white" style="background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.08);">
+            <div class="icon-wrap mb-3"><i class="fas fa-list-check"></i></div>
+            <h5 style="color:#fff;">Planificación y Seguimiento</h5>
+            <p>Ms Project, cronogramas de obra, seguimiento de instalación, control de avance y validación técnica en campo.</p>
+            <div class="mt-3"><div class="progress"><div class="progress-bar" style="width: 86%;"></div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-5 text-center" data-aos="fade-up" data-aos-delay="180">
+        <h4 style="color:#fff; margin-bottom:14px; font-weight:800;">Herramientas y Entornos</h4>
+        <span class="badge soft-badge me-2 mb-2">Presto</span>
+        <span class="badge soft-badge me-2 mb-2">AutoCAD</span>
+        <span class="badge soft-badge me-2 mb-2">Revit</span>
+        <span class="badge soft-badge me-2 mb-2">Ms Project</span>
+        <span class="badge soft-badge me-2 mb-2">Excel</span>
+        <span class="badge soft-badge me-2 mb-2">Memorias técnicas</span>
+        <span class="badge soft-badge me-2 mb-2">Licitaciones</span>
+        <span class="badge soft-badge me-2 mb-2">Supervisión de obra</span>
+      </div>
+
+      <div class="mt-4 text-center" data-aos="fade-up" data-aos-delay="220">
+        <h4 style="color:#fff; margin-bottom:14px; font-weight:800;">Idiomas</h4>
+        <span class="badge soft-badge me-2 mb-2">Español (Nativo)</span>
+        <span class="badge soft-badge me-2 mb-2">Inglés hablado intermedio</span>
+        <span class="badge soft-badge me-2 mb-2">Inglés escrito intermedio</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact-section" id="contacto">
+    <div class="container">
+      <h2 class="section-title" data-aos="fade-up">Contacto</h2>
+      <div class="row justify-content-center" data-aos="fade-up" data-aos-delay="100">
+        <div class="col-md-8 text-center">
+          <div class="card-custom">
+            <p><i class="fas fa-phone"></i> <strong>Celular:</strong> 0981844567</p>
+            <p><i class="fas fa-envelope"></i> <strong>Email:</strong> jessi.dias05@outlook.com</p>
+            <p><i class="fas fa-location-dot"></i> <strong>Ubicación:</strong> Kennedy Norte, Francisco Jácome</p>
+            <p class="mb-0"><i class="fas fa-user-tie"></i> <strong>Perfil:</strong> Ingeniera Civil orientada a presupuestos, diseño técnico y supervisión de proyectos.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="mt-5">
+    <div class="container">
+      <p>© 2026 - Yessica Fernanda Dias Pico. Todos los derechos reservados.</p>
+      <p><a href="#inicio">Volver al inicio</a></p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({ duration: 800, once: true });
+    const btnScrollTop = document.getElementById('btnScrollTop');
+    window.addEventListener('scroll', () => {
+      const y = document.documentElement.scrollTop || document.body.scrollTop;
+      btnScrollTop.style.display = (y > 200) ? 'block' : 'none';
+    });
+    btnScrollTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    const btnDarkMode = document.getElementById('btnDarkMode');
+    const themeIcon = document.getElementById('themeIcon');
+    const THEME_KEY = 'cv_yessica_theme';
+    function applyTheme(theme){
+      const isDark = theme === 'dark';
+      document.body.classList.toggle('dark-mode', isDark);
+      themeIcon.className = isDark ? 'fas fa-sun' : 'fas fa-moon';
+    }
+    const savedTheme = localStorage.getItem(THEME_KEY) || 'light';
+    applyTheme(savedTheme);
+    btnDarkMode.addEventListener('click', () => {
+      const nextTheme = document.body.classList.contains('dark-mode') ? 'light' : 'dark';
+      localStorage.setItem(THEME_KEY, nextTheme);
+      applyTheme(nextTheme);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>CV de Yessica Fernanda Dias Pico — Propuesta 3</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="CV web de Yessica Fernanda Dias Pico — Ingeniera Civil con enfoque en presupuestos, diseño técnico, supervisión de obra y gestión de proyectos." />
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"/>
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+        crossorigin="anonymous"
+        referrerpolicy="no-referrer"/>
+
+  <style>
+    :root{
+      --bg:#f6f6f2;
+      --surface:#ffffff;
+      --surface-soft:#f1f2ec;
+      --primary:#1f3a34;
+      --primary-soft:#31554d;
+      --accent:#c98b2e;
+      --accent-soft:rgba(201,139,46,.12);
+      --text:#223029;
+      --muted:#6a756f;
+      --border:rgba(31,58,52,.10);
+      --shadow:0 18px 38px rgba(25,45,40,.10);
+      --radius:24px;
+    }
+
+    *{margin:0;padding:0;box-sizing:border-box;}
+    html,body{
+      font-family:'Inter',sans-serif;
+      background:linear-gradient(180deg,#f2f3ee 0%, #fafaf8 100%);
+      color:var(--text);
+      scroll-behavior:smooth;
+      transition:background-color .35s,color .35s;
+    }
+    body.dark-mode{
+      --bg:#0e1715;
+      --surface:#16211e;
+      --surface-soft:#1b2a26;
+      --primary:#e6efe9;
+      --primary-soft:#bfd0c8;
+      --accent:#d49a43;
+      --accent-soft:rgba(212,154,67,.12);
+      --text:#edf3ef;
+      --muted:#a7b6af;
+      --border:rgba(255,255,255,.08);
+      --shadow:0 18px 40px rgba(0,0,0,.28);
+      background:linear-gradient(180deg,#0f1715 0%, #111b18 100%);
+      color:var(--text);
+    }
+
+    .section-container{padding:88px 0 0;}
+
+    .navbar{
+      background:rgba(20,34,30,.88);
+      backdrop-filter: blur(16px);
+      position:sticky;
+      top:0;
+      z-index:999;
+      box-shadow:0 10px 24px rgba(18,29,27,.12);
+    }
+    .navbar-brand,.navbar-nav .nav-link{
+      color:#fff !important;
+      font-weight:700;
+      letter-spacing:.2px;
+    }
+    .navbar-nav .nav-link:hover{color:#f0c67d !important;}
+    #btnDarkMode{
+      background:transparent;
+      border:1.6px solid rgba(255,255,255,.85);
+      color:#fff;
+      border-radius:999px;
+      padding:8px 14px;
+      display:flex;
+      align-items:center;
+      gap:8px;
+      font-weight:700;
+    }
+    #btnDarkMode:hover{background:#fff;color:#1f3a34;}
+
+    #btnScrollTop{
+      position:fixed;
+      bottom:30px;
+      right:30px;
+      width:48px;height:48px;
+      border:none;
+      border-radius:50%;
+      background:var(--primary);
+      color:#fff;
+      display:none;
+      z-index:9999;
+      box-shadow:0 14px 26px rgba(20,30,27,.18);
+    }
+
+    .hero{
+      position:relative;
+      padding:108px 0 72px;
+      overflow:hidden;
+      color:#fff;
+      background:
+        radial-gradient(circle at 10% 20%, rgba(212,154,67,.18), transparent 24%),
+        radial-gradient(circle at 80% 10%, rgba(255,255,255,.10), transparent 22%),
+        linear-gradient(135deg, rgba(25,47,42,.98), rgba(48,81,72,.94));
+    }
+    .hero::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background-image:
+        linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
+      background-size:42px 42px;
+      opacity:.22;
+    }
+    .hero::after{
+      content:"";
+      position:absolute;
+      right:-80px;top:40px;
+      width:320px;height:320px;
+      border-radius:42px;
+      border:1px solid rgba(255,255,255,.10);
+      transform:rotate(20deg);
+      background:linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.01));
+    }
+    .hero-content{position:relative;z-index:2;}
+    .hero-badge{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      border:1px solid rgba(255,255,255,.16);
+      background:rgba(255,255,255,.08);
+      padding:10px 16px;
+      border-radius:999px;
+      font-size:.92rem;
+      font-weight:700;
+      margin-bottom:18px;
+    }
+    .hero h1{
+      font-size:clamp(2.6rem,4.2vw,4.1rem);
+      font-weight:800;
+      line-height:1.02;
+      letter-spacing:-.04em;
+      margin-bottom:12px;
+      max-width:900px;
+    }
+    .hero h2{
+      font-size:clamp(1.02rem,1.7vw,1.28rem);
+      font-weight:600;
+      color:rgba(255,255,255,.92);
+      margin-bottom:16px;
+    }
+    .hero .lead{
+      max-width:760px;
+      color:rgba(255,255,255,.86);
+      font-size:1.03rem;
+      margin-bottom:22px;
+    }
+    .hero-cta{display:flex;gap:12px;flex-wrap:wrap;}
+    .btn-accent,.btn-ghost{
+      border-radius:999px;
+      padding:11px 18px;
+      font-weight:800;
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+    }
+    .btn-accent{background:#fff;color:#1f3a34;}
+    .btn-ghost{border:1.6px solid rgba(255,255,255,.24);background:rgba(255,255,255,.06);color:#fff;}
+    .btn-accent:hover,.btn-ghost:hover{opacity:.95;color:inherit;}
+
+    .brand-strip{position:relative;margin-top:-40px;z-index:6;}
+    .brand-card,.metric-card,.spotlight-card,.timeline-card,.tool-card,.norm-card,.contact-card{
+      background:var(--surface);
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+    }
+    .brand-card{padding:28px;}
+    .brand-header{display:flex;justify-content:space-between;gap:18px;align-items:flex-start;flex-wrap:wrap;}
+    .brand-title{font-size:1.5rem;font-weight:800;color:var(--primary);margin-bottom:10px;}
+    .brand-card p{color:var(--text);margin-bottom:0;}
+    .brand-tags{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;}
+    .brand-pill, .soft-pill{
+      padding:9px 14px;border-radius:999px;font-weight:700;font-size:.88rem;
+      background:var(--accent-soft);color:var(--primary);border:1px solid rgba(201,139,46,.16);
+    }
+    .signature-box{
+      min-width:220px;
+      padding:18px 20px;
+      border-radius:20px;
+      background:linear-gradient(180deg,var(--surface-soft),rgba(255,255,255,.7));
+      border:1px solid var(--border);
+    }
+    .signature-box .mini{color:var(--muted);text-transform:uppercase;letter-spacing:.12em;font-size:.76rem;font-weight:800;}
+    .signature-box strong{display:block;font-size:1.05rem;color:var(--primary);margin-top:6px;}
+
+    .metric-card{padding:22px;height:100%;position:relative;overflow:hidden;}
+    .metric-card::after{content:"";position:absolute;right:-22px;bottom:-22px;width:90px;height:90px;border-radius:24px;background:var(--accent-soft);transform:rotate(22deg);}
+    .metric-icon{
+      width:50px;height:50px;border-radius:16px;display:flex;align-items:center;justify-content:center;
+      background:var(--accent-soft);color:var(--accent);font-size:1.18rem;margin-bottom:16px;
+    }
+    .metric-number{font-size:1.85rem;font-weight:800;color:var(--primary);margin-bottom:6px;}
+    .metric-label{font-weight:700;color:var(--text);margin-bottom:4px;}
+    .metric-card p{margin:0;color:var(--muted);font-size:.92rem;max-width:95%;}
+
+    .section-title{
+      font-size:1.58rem;
+      text-transform:uppercase;
+      font-weight:800;
+      color:var(--primary);
+      letter-spacing:.08em;
+      margin-bottom:24px;
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+    .section-title::before{
+      content:"";
+      width:16px;height:16px;border-radius:5px;
+      background:linear-gradient(135deg,var(--accent),#e8bd71);
+      box-shadow:0 8px 18px rgba(201,139,46,.28);
+    }
+
+    .spotlight-card{padding:26px;height:100%;}
+    .eyebrow{color:var(--muted);text-transform:uppercase;font-size:.78rem;font-weight:800;letter-spacing:.14em;margin-bottom:12px;}
+    .spotlight-card h4{font-size:1.18rem;font-weight:800;color:var(--primary);margin-bottom:12px;}
+    .spotlight-card p{color:var(--text);margin-bottom:16px;}
+    .bullet-list{padding-left:1.05rem;margin-bottom:0;}
+    .bullet-list li{margin-bottom:10px;}
+
+    .timeline-card{padding:24px;position:relative;overflow:hidden;height:100%;}
+    .timeline-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:linear-gradient(180deg,var(--accent),#e8bd71);}
+    .timeline-head{padding-left:12px;display:flex;justify-content:space-between;gap:14px;align-items:flex-start;margin-bottom:14px;flex-wrap:wrap;}
+    .timeline-head h5{margin:0;font-size:1.12rem;font-weight:800;color:var(--primary);}
+    .timeline-head span{color:var(--muted);font-size:.93rem;font-weight:700;}
+    .company-row{padding-left:12px;display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;}
+    .company-chip{padding:8px 12px;border-radius:999px;background:var(--surface-soft);border:1px solid var(--border);font-weight:700;color:var(--primary);font-size:.88rem;}
+
+    .project-card{padding:24px;height:100%;background:linear-gradient(180deg,var(--surface),rgba(255,255,255,.92));border:1px solid var(--border);border-radius:24px;box-shadow:var(--shadow);}
+    .project-icon{width:52px;height:52px;border-radius:16px;background:var(--accent-soft);color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:1.22rem;margin-bottom:16px;}
+    .project-card h5{font-weight:800;color:var(--primary);margin-bottom:10px;}
+    .project-card p{color:var(--text);margin-bottom:12px;}
+
+    .tool-card,.norm-card,.contact-card{padding:22px;height:100%;}
+    .tool-card h5,.norm-card h5,.contact-card h5{font-size:1.05rem;font-weight:800;color:var(--primary);margin-bottom:14px;}
+    .tool-item{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:14px;}
+    .tool-item:last-child{margin-bottom:0;}
+    .tool-item span{font-weight:700;color:var(--text);}
+    .progress{height:10px;background:rgba(31,58,52,.10);border-radius:999px;overflow:hidden;}
+    .progress-bar{background:linear-gradient(90deg,var(--accent),#e7bc70) !important;border-radius:999px;font-size:0;}
+
+    .norm-card ul,.contact-card ul{padding-left:1rem;margin-bottom:0;}
+    .norm-card li,.contact-card li{margin-bottom:10px;}
+    .contact-card a{color:var(--primary);font-weight:700;text-decoration:none;}
+
+    footer{
+      margin-top:64px;
+      background:linear-gradient(135deg, rgba(21,38,34,.98), rgba(39,64,57,.96));
+      color:#fff;
+      padding:30px 0;
+      text-align:center;
+    }
+    footer h5{font-weight:800;margin-bottom:6px;}
+    footer p{margin-bottom:4px;color:rgba(255,255,255,.82);}
+    footer a{color:#f4cb82;font-weight:700;text-decoration:none;}
+
+    @media (max-width:768px){
+      .hero{padding:92px 0 62px;}
+      .brand-strip{margin-top:-24px;}
+      .brand-card,.metric-card,.spotlight-card,.timeline-card,.tool-card,.norm-card,.contact-card,.project-card{border-radius:20px;}
+      .section-title{font-size:1.3rem;}
+      .brand-header{flex-direction:column;}
+      .signature-box{min-width:unset;width:100%;}
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-lg">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="#inicio">
+        <i class="fas fa-building me-2"></i>
+        CV Yessica Dias Pico
+      </a>
+      <button class="navbar-toggler text-white" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <i class="fas fa-bars"></i>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#perfil"><i class="fas fa-user-tie me-1"></i>Perfil</a></li>
+          <li class="nav-item"><a class="nav-link" href="#experiencia"><i class="fas fa-clipboard-list me-1"></i>Experiencia</a></li>
+          <li class="nav-item"><a class="nav-link" href="#proyectos"><i class="fas fa-diagram-project me-1"></i>Proyectos</a></li>
+          <li class="nav-item"><a class="nav-link" href="#herramientas"><i class="fas fa-compass-drafting me-1"></i>Herramientas</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contacto"><i class="fas fa-envelope me-1"></i>Contacto</a></li>
+        </ul>
+        <button id="btnDarkMode" class="ms-3" type="button" aria-label="Cambiar tema">
+          <i id="themeIcon" class="fas fa-moon"></i>
+          <span class="d-none d-sm-inline">Tema</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <button id="btnScrollTop" aria-label="Ir arriba"><i class="fas fa-chevron-up"></i></button>
+
+  <section class="hero" id="inicio">
+    <div class="container hero-content">
+      <div class="hero-badge" data-aos="fade-up">
+        <i class="fas fa-award"></i>
+        Perfil profesional con enfoque en proyectos, diseño técnico y supervisión de obra
+      </div>
+      <h1 data-aos="fade-up" data-aos-delay="80">Yessica Fernanda Dias Pico</h1>
+      <h2 data-aos="fade-up" data-aos-delay="130">Ingeniera Civil • Presupuestos • Diseño Técnico • Supervisión de Obra</h2>
+      <p class="lead" data-aos="fade-up" data-aos-delay="180">
+        Experiencia en diseño, presupuestos, planificación y control de ejecución de proyectos, con enfoque en cumplimiento técnico y normativo.
+      </p>
+      <div class="hero-cta" data-aos="fade-up" data-aos-delay="230">
+        <a class="btn-accent" href="#experiencia"><i class="fas fa-briefcase"></i>Ver experiencia</a>
+        <a class="btn-ghost" href="#proyectos"><i class="fas fa-layer-group"></i>Ver proyectos</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="brand-strip container" id="perfil">
+    <div class="brand-card" data-aos="fade-up">
+      <div class="brand-header">
+        <div>
+          <div class="eyebrow">Identidad profesional</div>
+          <div class="brand-title">Experiencia en diseño, presupuestos, planificación y control de ejecución de proyectos, con enfoque en cumplimiento técnico y normativo.</div>
+          <p>
+            Soy Ingeniera Civil y mi experiencia combina oficina técnica y trabajo en campo. Participo en la elaboración de presupuestos, validación de avances de obra, documentación técnica y soluciones para infraestructura, edificaciones, regularización y sistemas especiales.
+          </p>
+          <div class="brand-tags">
+            <span class="brand-pill">Presupuestos y costos</span>
+            <span class="brand-pill">Diseño técnico</span>
+            <span class="brand-pill">Supervisión de obra</span>
+            <span class="brand-pill">Normativas aplicadas</span>
+            <span class="brand-pill">Licitaciones y memorias</span>
+          </div>
+        </div>
+        <div class="signature-box">
+          <span class="mini">Marca profesional</span>
+          <strong>Yessica Fernanda Dias Pico</strong>
+          <span style="color:var(--muted);font-weight:700;display:block;margin-top:6px;">Ingeniera Civil</span>
+          <span style="color:var(--muted);display:block;margin-top:10px;">Guayaquil, Ecuador · 26 años</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-container container">
+    <h2 class="section-title" data-aos="fade-up">Resumen Ejecutivo</h2>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="50">
+        <div class="metric-card">
+          <div class="metric-icon"><i class="fas fa-timeline"></i></div>
+          <div class="metric-number">+4</div>
+          <div class="metric-label">Etapas profesionales</div>
+          <p>Experiencia en presupuestos, diseño, planificación, campo y documentación técnica.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="100">
+        <div class="metric-card">
+          <div class="metric-icon"><i class="fas fa-scale-balanced"></i></div>
+          <div class="metric-number">4</div>
+          <div class="metric-label">Normativas clave</div>
+          <p>Trabajo alineado con NFPA, NEC, INEN y MTOP en distintos tipos de proyectos.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="150">
+        <div class="metric-card">
+          <div class="metric-icon"><i class="fas fa-drafting-compass"></i></div>
+          <div class="metric-number">5</div>
+          <div class="metric-label">Áreas de fortaleza</div>
+          <p>Presupuestos, cronogramas, regularización, sistemas especiales y supervisión de acabados.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="200">
+        <div class="metric-card">
+          <div class="metric-icon"><i class="fas fa-toolbox"></i></div>
+          <div class="metric-number">4</div>
+          <div class="metric-label">Herramientas destacadas</div>
+          <p>Presto, AutoCAD, Revit y MS Project como soporte central para el trabajo técnico.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-container container">
+    <div class="row g-4">
+      <div class="col-lg-6" data-aos="fade-up">
+        <div class="spotlight-card h-100">
+          <div class="eyebrow">Fortalezas del perfil</div>
+          <h4>Perfil orientado a la ejecución, control de obra y gestión técnica de proyectos.</h4>
+          <ul class="bullet-list">
+            <li>Elaboración de presupuestos desde etapa inicial con análisis de cantidades y costos.</li>
+            <li>Desarrollo de cronogramas y validación de avances de obra en campo.</li>
+            <li>Diseño de sistemas de seguridad, detección de incendios e iluminación de emergencia.</li>
+            <li>Preparación de memorias técnicas, APUs y términos de referencia para licitaciones.</li>
+            <li>Supervisión de trabajos conforme a planos, procedimientos constructivos y normativa.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
+        <div class="spotlight-card h-100">
+          <div class="eyebrow">Formación y proyección</div>
+          <h4>Base académica sólida con desarrollo continuo en gestión de proyectos.</h4>
+          <ul class="bullet-list">
+            <li><strong>Magíster en Gestión de Proyectos — En curso</strong>, Universidad Casa Grande.</li>
+            <li><strong>Ingeniera Civil</strong>, Universidad de Guayaquil.</li>
+            <li>Capacitación en <strong>Fundamentos de la Gestión de Proyectos</strong> por LinkedIn Learning.</li>
+            <li>Inglés con nivel intermedio hablado e intermedio escrito.</li>
+            <li>Experiencia independiente que refuerza autonomía técnica y criterio de ejecución.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-container container" id="experiencia">
+    <h2 class="section-title" data-aos="fade-up">Experiencia Profesional</h2>
+    <div class="row g-4">
+      <div class="col-lg-6 d-flex" data-aos="fade-up" data-aos-delay="50">
+        <div class="timeline-card w-100">
+          <div class="timeline-head">
+            <div>
+              <h5>Asistente Técnico de Presupuestos</h5>
+              <span>Landco Constructors</span>
+            </div>
+            <span>Noviembre 2025 – Actualidad</span>
+          </div>
+          <div class="company-row">
+            <span class="company-chip">Cronogramas</span>
+            <span class="company-chip">Presupuestos</span>
+            <span class="company-chip">Control de obra</span>
+          </div>
+          <ul class="bullet-list">
+            <li>Desarrollo de cronogramas para proyectos de infraestructura urbana, complejos comerciales y edificaciones educativas.</li>
+            <li>Elaboración y control de presupuestos de obra desde etapa inicial, incluyendo análisis de cantidades y costos en Excel y Presto.</li>
+            <li>Revisión, validación y control de planillas de avance de obra y de contratistas.</li>
+            <li>Levantamiento de información en campo para validación técnica de avances de obra planillados.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="col-lg-6 d-flex" data-aos="fade-up" data-aos-delay="100">
+        <div class="timeline-card w-100">
+          <div class="timeline-head">
+            <div>
+              <h5>Profesional Independiente</h5>
+              <span>Proyectos y trabajos técnicos</span>
+            </div>
+            <span>Septiembre 2023 – Actualidad</span>
+          </div>
+          <div class="company-row">
+            <span class="company-chip">Regularización</span>
+            <span class="company-chip">As-built</span>
+            <span class="company-chip">Supervisión</span>
+          </div>
+          <ul class="bullet-list">
+            <li>Elaboración de planos y esquemas arquitectónicos para regularización de edificaciones, con enfoque en precisión técnica y cumplimiento documental.</li>
+            <li>Ejecución de proyectos de reacondicionamiento con pintura técnica y supervisión de acabados.</li>
+            <li>Diseño estructural de cerramientos perimetrales.</li>
+            <li>Levantamientos in situ de sistemas de detección de incendios para planos as-built.</li>
+            <li>Supervisión y control de perforaciones, instalación y anclajes con epóxico conforme a planos y normas técnicas.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="col-lg-6 d-flex" data-aos="fade-up" data-aos-delay="150">
+        <div class="timeline-card w-100">
+          <div class="timeline-head">
+            <div>
+              <h5>Asistente de Presupuesto y Diseño</h5>
+              <span>Totem</span>
+            </div>
+            <span>Agosto 2023 – Octubre 2025</span>
+          </div>
+          <div class="company-row">
+            <span class="company-chip">Sistemas especiales</span>
+            <span class="company-chip">Licitaciones</span>
+            <span class="company-chip">APUs</span>
+          </div>
+          <ul class="bullet-list">
+            <li>Diseño de proyectos integrales de sistemas electrónicos y de seguridad para edificaciones y urbanizaciones, considerando requerimientos técnicos y operativos.</li>
+            <li>Elaboración de planos de detalle, diseño de ductería y canalización eléctrica para voz y datos.</li>
+            <li>Preparación de memorias técnicas, términos de referencia y APUs para procesos de licitación pública y privada.</li>
+            <li>Elaboración de volúmenes de obra, cronogramas de instalación y presupuestos detallados para una mejor planificación y control de ejecución.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="col-lg-6 d-flex" data-aos="fade-up" data-aos-delay="200">
+        <div class="timeline-card w-100">
+          <div class="timeline-head">
+            <div>
+              <h5>Trainee Ingeniería Civil / Pasante Pre-profesional</h5>
+              <span>Consorcio Toro / Universidad de Guayaquil</span>
+            </div>
+            <span>Febrero 2022 – Abril 2023</span>
+          </div>
+          <div class="company-row">
+            <span class="company-chip">Planillas</span>
+            <span class="company-chip">Predimensionamiento</span>
+            <span class="company-chip">Mantenimiento</span>
+          </div>
+          <ul class="bullet-list">
+            <li>Elaboración de planillas de avance, planos y cálculo de materiales como soporte para seguimiento y control técnico de obra.</li>
+            <li>Predimensionamiento de cimentaciones, verificación NEC y apoyo en la planificación de entregas de materiales.</li>
+            <li>Levantamiento y diagnóstico de sistemas sanitarios y eléctricos para mantenimiento.</li>
+            <li>Supervisión de trabajos según cronogramas técnicos y elaboración de informes de avance.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-container container" id="proyectos">
+    <h2 class="section-title" data-aos="fade-up">Proyectos y Áreas Destacadas</h2>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="50">
+        <div class="project-card h-100">
+          <div class="project-icon"><i class="fas fa-fire-extinguisher"></i></div>
+          <h5>Sistemas de detección y emergencia</h5>
+          <p>Diseño y documentación de soluciones para detección de incendios, iluminación de emergencia, audio evacuación y sistemas complementarios.</p>
+          <div class="brand-tags"><span class="soft-pill">NFPA</span><span class="soft-pill">Diseño</span><span class="soft-pill">Licitación</span></div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+        <div class="project-card h-100">
+          <div class="project-icon"><i class="fas fa-coins"></i></div>
+          <h5>Presupuestos y control económico</h5>
+          <p>Preparación de presupuestos de obra, análisis de cantidades, costos, planillas y validación de avances para toma de decisiones técnicas.</p>
+          <div class="brand-tags"><span class="soft-pill">Presto</span><span class="soft-pill">Excel</span><span class="soft-pill">Control</span></div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="150">
+        <div class="project-card h-100">
+          <div class="project-icon"><i class="fas fa-house"></i></div>
+          <h5>Regularización y levantamientos</h5>
+          <p>Elaboración de planos arquitectónicos, esquemas técnicos y levantamientos in situ para regularización de edificaciones y planos as-built.</p>
+          <div class="brand-tags"><span class="soft-pill">AutoCAD</span><span class="soft-pill">As-built</span><span class="soft-pill">Campo</span></div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-6" data-aos="fade-up" data-aos-delay="200">
+        <div class="project-card h-100">
+          <div class="project-icon"><i class="fas fa-road"></i></div>
+          <h5>Planificación y cronogramas de infraestructura</h5>
+          <p>Participación en la programación de proyectos para infraestructura urbana, complejos comerciales y edificaciones educativas, con control de hitos y avance planificado.</p>
+          <div class="brand-tags"><span class="soft-pill">MS Project</span><span class="soft-pill">Cronogramas</span><span class="soft-pill">Planificación</span></div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-6" data-aos="fade-up" data-aos-delay="250">
+        <div class="project-card h-100">
+          <div class="project-icon"><i class="fas fa-screwdriver-wrench"></i></div>
+          <h5>Supervisión de ejecución y acabados</h5>
+          <p>Control de perforaciones, anclajes con epóxico, reacondicionamiento y supervisión de acabados conforme a planos, procedimientos y criterios técnicos.</p>
+          <div class="brand-tags"><span class="soft-pill">Supervisión</span><span class="soft-pill">Normativa</span><span class="soft-pill">Ejecución</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-container container" id="herramientas">
+    <h2 class="section-title" data-aos="fade-up">Herramientas, Normativas y Contacto</h2>
+    <div class="row g-4">
+      <div class="col-lg-4" data-aos="fade-up" data-aos-delay="50">
+        <div class="tool-card h-100">
+          <h5>Herramientas técnicas</h5>
+          <div class="tool-item"><span>Presto</span><span>Avanzado</span></div>
+          <div class="progress mb-3"><div class="progress-bar" style="width:90%"></div></div>
+          <div class="tool-item"><span>AutoCAD</span><span>Avanzado</span></div>
+          <div class="progress mb-3"><div class="progress-bar" style="width:88%"></div></div>
+          <div class="tool-item"><span>Revit</span><span>Intermedio</span></div>
+          <div class="progress mb-3"><div class="progress-bar" style="width:78%"></div></div>
+          <div class="tool-item"><span>MS Project</span><span>Intermedio</span></div>
+          <div class="progress"><div class="progress-bar" style="width:75%"></div></div>
+        </div>
+      </div>
+      <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
+        <div class="norm-card h-100">
+          <h5>Normativas y capacidades clave</h5>
+          <ul>
+            <li>Aplicación técnica de <strong>NFPA, NEC, INEN y MTOP</strong> en diseño, presupuestos y documentación.</li>
+            <li>Elaboración de memorias técnicas, informes y términos de referencia.</li>
+            <li>Redacción técnica para procesos de licitación pública y privada.</li>
+            <li>Manejo intermedio de Microsoft Office para soporte documental y análisis.</li>
+            <li>Inglés intermedio hablado e intermedio escrito.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="col-lg-4" data-aos="fade-up" data-aos-delay="150">
+        <div class="contact-card h-100" id="contacto">
+          <h5>Contacto profesional</h5>
+          <ul>
+            <li><strong>Nombre:</strong> Yessica Fernanda Dias Pico</li>
+            <li><strong>Ubicación:</strong> Kennedy Norte, Francisco Jácome</li>
+            <li><strong>Teléfono:</strong> 0981844567</li>
+            <li><strong>Email:</strong> <a href="mailto:jessi.dias05@outlook.com">jessi.dias05@outlook.com</a></li>
+            <li><strong>Estado civil:</strong> Soltera</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <h5>Yessica Fernanda Dias Pico</h5>
+      <p>Ingeniera Civil · Presupuestos · Diseño Técnico · Supervisión de Obra</p>
+      <p><a href="#inicio">Volver al inicio</a></p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({ duration: 850, once: true });
+    const btnScrollTop = document.getElementById('btnScrollTop');
+    window.addEventListener('scroll', () => {
+      const y = document.documentElement.scrollTop || document.body.scrollTop;
+      btnScrollTop.style.display = (y > 220) ? 'block' : 'none';
+    });
+    btnScrollTop.addEventListener('click', () => window.scrollTo({ top:0, behavior:'smooth' }));
+
+    const btnDarkMode = document.getElementById('btnDarkMode');
+    const themeIcon = document.getElementById('themeIcon');
+    const THEME_KEY = 'yessica_cv_theme_p3';
+    function applyTheme(theme){
+      const isDark = theme === 'dark';
+      document.body.classList.toggle('dark-mode', isDark);
+      themeIcon.className = isDark ? 'fas fa-sun' : 'fas fa-moon';
+    }
+    const savedTheme = localStorage.getItem(THEME_KEY) || 'light';
+    applyTheme(savedTheme);
+    btnDarkMode.addEventListener('click', () => {
+      const nextTheme = document.body.classList.contains('dark-mode') ? 'light' : 'dark';
+      localStorage.setItem(THEME_KEY, nextTheme);
+      applyTheme(nextTheme);
+    });
+  </script>
+</body>
+</html>
